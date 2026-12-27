@@ -1,8 +1,0 @@
-{
-  "workload": "10 tasks x (big read + identical repeat) against fixture server",
-  "directToolResultChars": 100540,
-  "proxiedToolResultChars": 15090,
-  "savedChars": 85450,
-  "savedPct": 84.99,
-  "note": "Simulated local benchmark. Real-client savings depend on actual MCP server outputs and client behavior."
-}
