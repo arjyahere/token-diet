@@ -1,0 +1,15 @@
+// OpenCode config example (~/.config/opencode/opencode.jsonc or project opencode.jsonc)
+{
+  "mcp": {
+    "filesystem": {
+      "type": "local",
+      "command": [
+        "npx", "-y", "token-diet",
+        "--max-output-chars", "4000",
+        "--report", "./token-diet-report.json",
+        "--",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
+      ]
+    }
+  }
+}

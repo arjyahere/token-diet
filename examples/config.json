@@ -1,0 +1,11 @@
+{
+  "maxOutputChars": 4000,
+  "cacheTtlMs": 600000,
+  "loopLimit": 3,
+  "maxStoreEntries": 500,
+  "maxStoreBytes": 20971520,
+  "denyTools": [],
+  "allowTools": [],
+  "reportFile": "./token-diet-report.json",
+  "verbose": false
+}
