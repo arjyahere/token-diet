@@ -38,6 +38,12 @@ class Store {
     const item = this.map.get(id);
     if (!item) return null;
     if (item.exp > 0 && item.exp < Date.now()) { this.bytes -= item.total; this.map.delete(id); return null; }
+    // --- LRU: move accessed item to end of Map ---
+    if (id && this.map.has(id)) {
+      const { text, total, exp } = item;
+      this.map.delete(id);
+      this.map.set(id, { text, total, exp });
+    }
     return item;
   }
   fetch(id, offset = 0, limit = 4000) {
