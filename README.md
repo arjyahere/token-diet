@@ -1,5 +1,9 @@
 # token-diet
 
+[![tests](https://img.shields.io/badge/tests-56-passing-green)](./)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](./)
+[![license](https://img.shields.io/badge/license-MIT-yellowgreen)](./)
+
 A local MCP proxy that reduces token waste in agentic coding sessions.
 
 Token-diet sits between your AI agent (OpenCode/Claude Code/Cursor) and an MCP server, applying output slimming, deduplication, loop breaking, and tool filtering to cut token consumption. It writes a savings report after each session.
@@ -180,6 +184,26 @@ MIT
 |---|---|---|
 | `0.1` | — | Initial release (was named `mcp-diet`; npm name taken) |
 | `0.2` | 2026-12-25 | Renamed to `token-diet`; fixed `_mcpDiet` → `_tokenDiet`; 7 code fixes; all 56 tests passing |
+
+---
+
+## 🎯 Quick Commands for Users
+
+Install (from GitHub, no npm needed):
+```bash
+npm i -g https://github.com/arjyahere/token-diet/tarball/main
+```
+
+Or via npx (no install):
+```powershell
+npx token-diet --profile medium -- \
+  npx -y @modelcontextprotocol/server-filesystem .
+```
+
+View the readable report after session:
+```bash
+npx token-diet report ./token-diet-report.json
+```
 
 ---
 
