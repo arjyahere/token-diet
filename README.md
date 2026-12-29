@@ -1,7 +1,7 @@
 # token-diet
 
 [![tests](https://img.shields.io/badge/tests-56-passing-green)](./)
-[![version](https://img.shields.io/badge/version-0.2.0-blue)](./)
+[![version](https://img.shields.io/badge/version-0.2.1-blue)](.)
 [![license](https://img.shields.io/badge/license-MIT-yellowgreen)](./)
 
 A local MCP proxy that reduces token waste in agentic coding sessions.
@@ -152,6 +152,9 @@ node --test test/*.test.js
 node scripts/benchmark.js
 ```
 
+CI workflow: `.github/workflows/ci.yml` runs `npm ci` then `npm test` on ubuntu-latest/windows-latest with Node 18/20. All 56 tests must pass.
+```
+
 ## Real smoke (local)
 
 ```bash
@@ -173,6 +176,7 @@ Verified locally: proxy forwarded initialize/tools/list/tools/call, injected `fe
 - **Tool filtering** is opt-in manual allow/deny (no auto profiles yet).
 - **Run one real OpenCode/Claude/Cursor session** in your environment before relying on savings numbers.
 - Dedupe is exact `(server, tool, args)` and skips likely mutating tools (`create/add/delete/update/...`); use `--no-cache` for fully stateful servers.
+- **`structuredContent` stripping**: when tool output is truncated, the full original is stored in the local store; `fetch_more` can retrieve any part. The proxy strips `structuredContent` from slimmed results to prevent leaking full data through the proxy.**
 
 ## License
 
@@ -184,6 +188,7 @@ MIT
 |---|---|---|
 | `0.1` | — | Initial release (was named `mcp-diet`; npm name taken) |
 | `0.2` | 2026-12-25 | Renamed to `token-diet`; fixed `_mcpDiet` → `_tokenDiet`; 7 code fixes; all 56 tests passing |
+| `0.2.1` | 2026-12-29 | `structuredContent` stripping in `src/slim.js`; CI workflow fix (`npm ci` + `npm test`); version tags `v0.2.0`/`v0.2.1` removed. |
 
 ---
 

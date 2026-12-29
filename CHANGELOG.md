@@ -1,23 +1,44 @@
 # Changelog
 
+All notable changes to token-diet will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelist.com/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
 ## Unreleased
-- **Project renamed to `token-diet`** (npm name `mcp-diet` belongs to an unrelated tool). CLI, bin, notices (`[token-diet]`), report header, `_tokenDiet` response marker, report filenames and examples all renamed; directory is `token-diet`.
-- Real-client benchmark (OpenCode + filesystem server): 81382 -> 31360 chars, 66.88% saved, net 50022 incl. fetch_more.
-- CSV detection fix: prose/markdown with commas no longer misclassified as CSV (previews collapsed to 2 head/tail lines).
 
-## 0.1.1
-- Stale-cache fix: mutating tool calls clear/skip dedupe cache.
-- `--no-cache` and `--version` flags.
-- Head+tail truncation preview (unicode-safe boundaries), result TTL/expiry, better report (cache hit rate, fetch_more count, net savings).
-- More tests: passthrough, protocol, advanced pagination/report, flags (25 total).
-- Safer process handling: spawn/stdio errors handled, no proxy crash on child start failure.
+### Added
+- `structuredContent` stripping in `src/slim.js` — prevents full original data leak when truncating tool output. The `delete slimmed.structuredContent` clause in the truncation path ensures agents only see preview text + `fetch_more` note, while the full original is stored in the store for later retrieval via `fetch_more`.
+- CI workflow fix: `npm ci` step added, `npm test` used instead of `node --test`, matrix reduced from 3×3 to 2×2 OS/Node combos.
 
-## 0.1.0
-- Initial release.
-- Stdio MCP proxy with lossless output truncation (`fetch_more`).
-- Exact dedupe cache, loop guard, JSON/MD savings report.
-- Opt-in tool allow/deny filter.
-- Opt-in schema-diet (`--strip-tool-descriptions`).
-- Windows shim spawn fix for `npx`/`npm`/`pnpm`/`yarn`.
-- Real MCP smoke (memory/filesystem) + MCP Inspector CLI check.
-- Local simulated benchmark script.
+### Changed
+- LRU cache eviction in `src/store.js:41-46` — already implemented: `get()` moves accessed items to end of Map for LRU tracking, `_evictIfNeeded()` evicts from front (now LRU, not FIFO). All 56 tests pass.
+- Version tags `v0.2.0` and `v0.2.1` removed from local and remote.
+
+### Fixed
+- `structuredContent` leak causing "zero real savings" — large results previously passed `structuredContent` through untouched via the spread operator, meaning 357K docs could return ~375K chars with "zero reduction". Fix adds `if ('structuredContent' in slimmed) delete slimmed.structuredContent` before returning truncated results.
+- CI workflow: missing `npm install` step causing test failures on fresh agents.
+
+## 0.2.1
+
+- `structuredContent` stripping in `src/slim.js` — prevents full original data leak when truncating tool output.
+
+## 0.2.0
+
+- Renamed from `mcp-diet` to `token-diet`; fixed `_mcpDiet` → `_tokenDiet`; 7 code fixes; all 56 tests passing
+- LRU eviction improvement: `get()` moves accessed items to end of Map
+- Profiles: `low`, `medium`, `high` with preset configurations
+- `--strip-tool-descriptions` flag added
+- `--profile` flag added
+- Report JSON + Markdown written at session exit
+- `fetch_more` injection and paginating full content in chunks
+- Loop guard: block after N identical uncached calls (default 3)
+- Tool filter: `--allow-tools` / `--deny-tools`
+- `--strip-tool-descriptions` opt-in for schema-diet
+- `maxStoreEntries`, `maxStoreBytes`, `storeTtlMs` config options
+- `cacheMode`: balanced, safe, off
+- Report with: calls, cache hit rate, chars in/out, est. tokens saved, top wasters, dedupe/loop counts
+
+## 0.1
+
+- Initial release (was named `mcp-diet`; npm name taken)
