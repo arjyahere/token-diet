@@ -112,6 +112,9 @@ function slimResult(result, store, maxChars) {
   const { preview, mode } = pickPreview(text, maxChars);
   const note = `\n\n[token-diet] truncated output (${mode}). saved=${id} total_chars=${text.length} shown_chars=${preview.length} est_tokens_saved=${estTokens(text.length - preview.length)}. Full original stored locally. Use fetch_more {"result_id":"${id}","offset":0,"limit":4000} to read any part.`;
   const slimmed = { ...result, content: [{ type: 'text', text: preview + note }], _tokenDiet: { result_id: id, total_chars: text.length } };
+  // Strip structuredContent to prevent leaking full original data through the proxy
+  // (the full original is stored in the store; fetch_more can retrieve it later)
+  if ('structuredContent' in slimmed) delete slimmed.structuredContent;
   const outChars = (preview + note).length;
   return { result: slimmed, inChars: text.length, outChars, savedChars: Math.max(0, text.length - outChars), slimmed: true, resultId: id };
 }
